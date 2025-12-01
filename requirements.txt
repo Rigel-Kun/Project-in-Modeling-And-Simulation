@@ -1,0 +1,8 @@
+streamlit>=1.20
+pandas>=1.5
+matplotlib>=3.6
+numpy>=1.24numpy
+pandas
+matplotlib
+cairosvg
+Pillow
