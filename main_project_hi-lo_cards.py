@@ -483,9 +483,15 @@ with left:
             st.session_state.pending_guess = None
     st.markdown("</div>", unsafe_allow_html=True)
 
+    if st.session_state.get('pending_guess'):
+        try:
+            lbl = escape(st.session_state.get('pending_guess'))
+        except Exception:
+            lbl = str(st.session_state.get('pending_guess'))
+        st.markdown(f"<div style='margin-top:8px; color:#0b3d91; font-weight:700;'>You predicted <b>{lbl}</b>. Now flip the card.</div>", unsafe_allow_html=True)
+
     st.markdown("<hr/>", unsafe_allow_html=True)
 
-    # Quick stats & history
     st.markdown("### Stats")
     st.markdown(f'<div class="stats">Balance: <b>₱{st.session_state.balance:,.2f}</b> </div>', unsafe_allow_html=True)
     st.markdown("Recent rounds:")
@@ -515,8 +521,9 @@ with right:
     st.markdown("- Use **Shuffle** to reshuffle the deck (bias controls on the sidebar affect top-of-deck).")
     st.markdown("- Place predictions whether the facedown card will be higher or lower than the current card.")
     st.markdown("- Flip the facedown card to reveal and resolve the bet.")
+    st.markdown("- Shuffle the deck then bet again.")
     st.markdown("- Monte Carlo simulates many random-play trials to estimate expected balance outcomes.")
-    st.markdown("- Stats of the session is displayed on the bottom of the page")
+    st.markdown("- Stats of the session is displayed on the bottom of the page.")
 
     st.markdown("<hr/>", unsafe_allow_html=True)
     st.markdown("### Reset")
